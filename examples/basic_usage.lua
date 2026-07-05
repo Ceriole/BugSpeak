@@ -3,7 +3,7 @@ local BugSpeak = require('BugSpeak')
 -- This is a demonstration of most functions in the Speech object.
 -- Do NOT just copy and paste this! This is not meant to be used as-is.
 
-local speech = BugSpeak:new() -- Creates and activates a new speech object!
+local speech = BugSpeak.new() -- Creates and activates a new speech object!
   
   :addSound('speak0')  -- you can add sounds individually, uses the same format as sounds['soundname']!
   :addSound({          -- you can also add a list of sounds all at once!
@@ -20,8 +20,18 @@ local speech = BugSpeak:new() -- Creates and activates a new speech object!
   })
 
   -- You can also add all CUSTOM sounds in a directory at once! This also works as adding files only starting with the prefix. This uses sound IDs, not files. See sounds:getCustomSounds() in the Figura API.
-  :addSounds('voice.talk') -- Adds sounds with the IDs 'voice.talk0', 'voice.talk1', etc. but does NOT add sounds with IDs like 'voice.talk.0' or 'voice.talk.1'!
-  :addSounds('voice.vowel', 'aeiou') -- This also works with character mapping!
+  :addSoundSet('voice.talk') -- Adds sounds with the IDs 'voice.talk0', 'voice.talk1', etc. but does NOT add sounds with IDs like 'voice.talk.0' or 'voice.talk.1'!
+  :addSoundSet('voice.vowel', 'aeiou') -- This also works with character mapping!
+
+  -- You can add phrases that play a single sound when the phrase is said. This is useful for things like "hello" or "goodbye" sounds.
+  -- Longer phrases take priority over shorter phrases, so if you have a phrase "hello" and a phrase "hello world", saying "hello world" will play the "hello world" sound instead of the "hello" sound.
+  :addPhrase('hello', 'hello_sound') -- adds a phrase that plays the sound 'hello_sound' when said.
+  :addPhrase({'scream', sounds['yell']}, 'ahh!') -- adds a phrase that plays the sound 'scream' or 'yell' when said. You can also add multiple sounds at once by passing a table.
+
+  :addPhrases({ -- you can also add multiple phrases at once by passing a table.
+    ['goodbye'] = 'goodbye_sound',
+    ['thanks'] = {'thanks_sound', sounds['thankyou_sound']}, -- also works with multiple sounds for a phrase.
+  })
 
   :setSpacesPause(true) -- sets wether or not spaces should make a sound.
   

@@ -6,7 +6,8 @@ If you're worried about size, please check it out as it is much smaller!
 The library is fully documented within the included LUA file.
 
 # How to use
-*Make sure you have `BugSpeak.lua` next to your  `script.lua`!*
+***Make sure you have `BugSpeak.lua` next to your  `script.lua`!***
+*If it's in a subfolder, you will have to change your `require('...')` to match.* 
 
 Download [BugSpeak.lua](BugSpeak.lua) and add it to your Figura Avatar directory.
 
@@ -18,18 +19,19 @@ local BugSpeak = require('BugSpeak')
 ### To create a new speech object:
 ```lua
 -- This will create a new BugSpeak.Speech object *and* activate it.
-local my_speech = BugSpeak:new()
+local my_speech = BugSpeak.new()
 -- ... configure my_speech ...
 
 --!-------OR-------!--
 
 -- This will create a new BugSpeak.Speech object and *will not* activate it.
-local my_speech = BugSpeak.Speech:new()
+local my_speech = BugSpeak.Speech.new()
 -- ... configure my_speech ...
 
 -- Be sure to activate the speech object.
-BugSpeak:activate(my_speech)
+BugSpeak.activate(my_speech)
 ```
+
 ### To add speech sounds:
 Add your sounds as `*.ogg` files into your avatar folder.
 ```lua
@@ -49,8 +51,15 @@ my_speech:addSound(sounds['path.to.my.speech.sound'])
 --!-------OR-------!--
 
 -- Adds all sounds with IDs starting 'voice.talk'!
-my_speech:addSounds('voice.talk')
+my_speech:addSoundSet('voice.talk')
+-- If you have a folder called 'voice', with files named `talk0.ogg`, `talk1.ogg`, `talkThree.ogg`...
+-- They will all be added.
+-- Sounds inside folders within the 'voice' folder will NOT be added:
+-- 'voice/talk/othersound.ogg' 
 
+-- If you want to add an entire folder:
+my_speech:addSoundSet('voice.')
+-- Will add all .ogg files that are in 'voice', but WILL IGNORE folders inside of 'voice'!
 ```
 
 ### Mapping sounds to characters:
@@ -68,11 +77,25 @@ my_speech:addSound({
     'voice.fallback2'
 })
 
-
 -- Works with bulk sound adding!
-my_speech:addSounds('voice.vowel', 'aeiou')
+my_speech:addSoundSet('voice.vowel', 'aeiou')
 ```
 
+**The above functions do _NOT_ map the entire string to a single sound!** These functions map single characters to one or more sounds. If you want to map phonemes or entire words, see [below](#mapping-phrases-to-characters). 
+
+### Mapping phrases to characters:
+
+If you want to map more than one character to a sound, such as phonemes, you can!
+
+```lua
+my_speech:addPhrase('voice.hello', 'hello') -- Plays 'voice.hello' when you say 'hello'.
+
+my_speech:addPhrases({'voice.th0', sounds['voice.th1']}, 'th') -- Plays 'voice.th0' or 'voice.th1' when you say 'th'.
+
+my_speech:addPhraseSet('voice.oo', 'oo') -- Adds all sounds with IDs starting 'voice.oo'!
+```
+
+*Phrases will be prioritized based upon length. Example: `go`, `good`, and `goodbye` are mapped phrases. `goodbye` will try to be matched first, if it can.* 
 
 ### Speech options:
 ```lua
