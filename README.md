@@ -11,6 +11,12 @@ The library is fully documented within the included LUA file.
 
 Download [BugSpeak.lua](BugSpeak.lua) and add it to your Figura Avatar directory.
 
+### Examples:
+
+> _"Lost? Frightened? Confused? [~~Good!~~](https://www.youtube.com/watch?v=PQ6xU8kQwnU)"_
+
+**Some simple examples can be found [here](examples/).**
+
 ### To include BugSpeak:
 ```lua
 local BugSpeak = require('BugSpeak')
