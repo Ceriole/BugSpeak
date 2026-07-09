@@ -33,7 +33,11 @@ local speech = BugSpeak.new() -- Creates and activates a new speech object!
     ['thanks'] = {'thanks_sound', sounds['thankyou_sound']}, -- also works with multiple sounds for a phrase.
   })
 
-  :setSpacesPause(true) -- sets wether or not spaces should make a sound.
+  -- The following functions all have optional arguments! If you do not give them one, they will use the default value.
+
+  :setSpacesPause(true) -- sets whether or not spaces should make a sound.
+  :setTellEnabled(true) -- sets whether or not /tell, /msg or /w commands should cause speech.
+  :setAppend(true) -- sets whether or not the queue should be added to or replaced. i.e. two messages in a row will interrupt the first, then play the second if false.
   
   :setSubtitleVerb('yaps') -- sets the subtitle for your speech sound: '<Player> yaps'
   
