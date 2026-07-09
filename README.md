@@ -109,7 +109,9 @@ my_speech:addPhraseSet('voice.oo', 'oo') -- Adds all sounds with IDs starting 'v
     :setOneShot()               -- sets the maximum number of characters to speak to 1.
     :setPolyphony(true)         -- sets if multiple speech sounds can overlap
     :setSubtitleVerb('speaks')  -- sets the subtitle for your speech sound: '<Player> speaks'
-    :setSpacesPause(true)       -- sets wether or not spaces should make a sound
+    :setSpacesPause(true)       -- sets whether or not spaces should make a sound
+    :setTellEnabled(true)       -- sets whether or not /tell, /msg, or /w trigger speech
+    :setAppend(true)            -- sets whether or not new messages interrupt previous ones. true = do not interrupt speech.
     :setCallback(function(c)    -- sets the speech object's callback
         -- You can add callback functions every time a sound is played!
         -- 'c' is the spoken character.
