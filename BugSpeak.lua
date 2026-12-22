@@ -144,9 +144,11 @@ function Speech:registerSound(sound, chars)
 	end
 
 	if type(sound) == 'string' then
-		local s = sounds[sound]
-		if type(s) ~= 'Sound' then error('registerSound(): Sound "'..tostring(s)..'" is not a sound resource or string.') return self end
-		sound = s
+		if not sounds:isPresent(sound) then 
+			error('registerSound(): Sound "'..sound..'" is not a sound resource or string.')
+			return self
+		end
+		sound = sounds[sound]
 	end
 
 	if #chars > 0 then
@@ -226,9 +228,11 @@ function Speech:registerPhrase(sound, phrase)
 		return self
 	end
 	if type(sound) == 'string' then
-		local s = sounds[sound]
-		if type(s) ~= 'Sound' then error('registerPhrase(): Sound "'..tostring(s)..'" is not a sound resource or string.') return self end
-		sound = s
+		if not sounds:isPresent(sound) then 
+			error('registerPhrase(): Sound "'..sound..'" is not a sound resource or string.')
+			return self
+		end
+		sound = sounds[sound]
 	end
 	phrase = phrase:lower()
 	if #phrase < 2 then
@@ -507,7 +511,6 @@ end
 ---@return string msg
 ---@see events
 function Speech:chat_send_message(msg)
-	local m = msg
 	if not self.sounds[''] 
 		or (#self.sounds[''] < 1
 		and #self.sounds == 1)
